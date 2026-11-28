@@ -16,7 +16,6 @@ describe("configurator", () => {
     const containers = JSON.parse(out.containersJson!);
     expect(containers.bridges[0].name).toBe("lxcbr0");
     expect(containers.containers.map((c: { name: string }) => c.name)).toEqual([
-      "alpine-echo",
       "aember-stats",
       "aember-monitor",
     ]);

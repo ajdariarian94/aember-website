@@ -37,14 +37,6 @@ export interface ServiceOption {
   group?: "network";
 }
 
-const ECHO_X64: ContainerOption = {
-  name: "aember-echo",
-  description: "A tiny shell container that prints a line every few seconds",
-};
-const ECHO_ARM: ContainerOption = {
-  name: "alpine-echo",
-  description: "A tiny shell container that prints a line every few seconds",
-};
 const STATS: ContainerOption = {
   name: "aember-stats",
   description: "Collects CPU, memory, network, disk, temperatures and PID 1's status",
@@ -60,21 +52,21 @@ export const TARGETS: Target[] = [
     label: "Raspberry Pi 4 (SD card)",
     arch: "aarch64-poky-linux",
     argsWhere: "cmdline.txt on the card's boot partition (one line)",
-    containers: [ECHO_ARM, STATS, MONITOR],
+    containers: [STATS, MONITOR],
   },
   {
     id: "x64-usb",
     label: "x86-64 PC (USB stick)",
     arch: "x64-poky-linux",
     argsWhere: "the options line of loader/entries/aember.conf on the stick",
-    containers: [ECHO_X64, STATS, MONITOR],
+    containers: [STATS, MONITOR],
   },
   {
     id: "qemu-x64",
     label: "QEMU (x86-64)",
     arch: "x64-poky-linux",
     argsWhere: 'aember app launch --append "…"',
-    containers: [ECHO_X64, STATS, MONITOR],
+    containers: [STATS, MONITOR],
   },
 ];
 

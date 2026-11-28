@@ -156,8 +156,7 @@ aember lint [--fix] | clean [--all]
   written; kernel args:
   `aember.shell=1`, `aember.watchdog=<s>` when not the default 15.
 - aember-monitor without aember-stats gets a note (the screen stays
-  empty). The Pi target's echo container is `alpine-echo` (aember's
-  aarch64 overlay), x64's `aember-echo`.
+  empty).
 - It is a **preview**: the page says so, and nothing builds images.
 
 ## Recordings

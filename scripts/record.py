@@ -273,7 +273,7 @@ SCENES: dict[str, dict] = {
     "kill-service": {
         "title": "A service dies and comes back",
         "description": (
-            "A shell kills aember-netd and the aember-echo container's app; "
+            "A shell kills aember-netd and the aember-stats container's app; "
             "PID 1 restarts the service, containerd restarts the container, "
             "and the screen shows both coming back."
         ),
@@ -285,8 +285,7 @@ SCENES: dict[str, dict] = {
             ("sleep", 1),
             (
                 "type_slowly",
-                "kill -9 $(pidof aember-netd) "
-                "$(ps | grep '[e]cho-alpine' | awk '{print $1}'); exit\n",
+                "kill -9 $(pidof aember-netd) $(pidof aember-stats); exit\n",
             ),
             ("sleep", 25),
         ],

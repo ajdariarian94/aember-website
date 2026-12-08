@@ -226,9 +226,9 @@ aember lint [--fix] | clean [--all]
   comment `Regression: <the bug>` (`grep -rn "Regression:"` lists them).
   Every bug fix gets one.
 - Page content describes aember as it is: check claims (commands,
-  targets, features) against `../aember` (its README.md, AGENTS.md,
-  TODO.md). Don't advertise what TODO.md lists as open (the real Pi 4 and
-  real PCs are not verified yet; the pages say so).
+  targets, features) against `../aember` (its README.md, AGENTS.md and
+  doc/). Don't advertise what isn't verified (the real Pi 4 and real PCs
+  aren't yet; the pages say so).
 - Python (`scripts/`, `aember-cli/`): standard library in `scripts/`,
   Typer/rich only in the CLI; black + ruff, 88 columns.
 

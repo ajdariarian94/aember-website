@@ -52,7 +52,7 @@ describe("demo page", () => {
     expect(screen.getByRole("tab", { name: "kill-service" })).toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole("heading", { level: 2, name: "Boot" })).toBeInTheDocument());
     const terminal = screen.getByTestId("terminal");
-    await waitFor(() => expect(terminal.textContent).toMatch(/Linux version/), { timeout: 5000 });
+    await waitFor(() => expect(terminal.textContent).toMatch(/Starting Aember in initramfs mode/), { timeout: 5000 });
     const video = screen.getByTestId("screen").querySelector("video")!;
     const sources = [...video.querySelectorAll("source")].map((s) => s.getAttribute("src"));
     expect(sources).toEqual(["recordings/boot.webm", "recordings/boot.mp4"]);
